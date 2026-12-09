@@ -17,6 +17,7 @@ module.exports = async function handler(req, res) {
         hasSelfie: Boolean(d.selfieVerificationPublicId),
         status: ['pending','verified','rejected'].includes(d.status) ? d.status : 'pending',
         reviewedAt: typeof d.reviewedAt === 'number' ? d.reviewedAt : null,
+        reviewMethod: d.reviewMethod === 'automatic' ? 'automatic' : d.reviewMethod === 'manual' ? 'manual' : 'legacy',
         rejectionReason: typeof d.rejectionReason === 'string' ? d.rejectionReason.slice(0,300) : ''
       };
     });
