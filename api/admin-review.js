@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
       const d = requestSnap.data();
       if (d.status !== 'pending') throw Object.assign(new Error('Request already reviewed'), {status:409});
       const reviewedAt = Date.now();
-      tx.update(requestRef, { status: decision, reviewedAt, reviewedByUid: reviewerUid, reviewMethod: 'manual', approvedByMethod: decision === 'verified' ? 'manual' : '', rejectionReason: reason });
+      tx.update(requestRef, { status: decision, reviewedAt, reviewedByUid: reviewerUid, rejectionReason: reason });
       tx.update(userRef, {
         selfieVerificationStatus: decision, isVerified: decision === 'verified',
         selfieVerificationReviewedAt: reviewedAt, selfieVerificationRejectionReason: reason
